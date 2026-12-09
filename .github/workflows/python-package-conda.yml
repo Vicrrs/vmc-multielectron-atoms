@@ -20,6 +20,7 @@ jobs:
     env:
       NUMBA_ENABLE_CUDASIM: "1"
       MPLBACKEND: Agg
+      VMC_RAPIDO: "1"           # simulações reduzidas (ver os scripts VMC)
     steps:
       - uses: actions/checkout@v7
       - uses: conda-incubator/setup-miniconda@v4

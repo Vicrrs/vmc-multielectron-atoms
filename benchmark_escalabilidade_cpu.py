@@ -37,7 +37,7 @@ import numba
 
 import vmc_atomos_slater_jastrow_numba as vmc
 
-W, SWEEPS = 2048, 2000            # amostras por medida
+W, SWEEPS = (128, 200) if vmc.RAPIDO else (2048, 2000)   # amostras por medida
 ALVO = 1e-3                       # precisão alvo: 1 mHa
 Z_EXTRAP = {"Na": 11, "Mg": 12, "Al": 13, "Si": 14, "P": 15, "S": 16, "Cl": 17, "Ar": 18,
             "Kr": 36}

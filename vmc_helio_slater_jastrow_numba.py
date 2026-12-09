@@ -90,6 +90,15 @@ E_EXATO = -2.903724    # energia não relativística "exata" do He
 
 PASTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resultados", "helio")
 
+# Com VMC_RAPIDO=1 (usado no CI) as simulações ficam bem menores: só verifica que o
+# código roda de ponta a ponta; os números não servem para análise.
+RAPIDO = os.environ.get("VMC_RAPIDO") == "1"
+
+
+def tamanho(W, passos):
+    """(walkers, passos) da simulação; reduzido no modo rápido."""
+    return (64, 200) if RAPIDO else (W, passos)
+
 
 # ---------------------------------------------------------------------------
 # 1) Gerador de números aleatórios (o mesmo do código CUDA do hidrogênio)
@@ -315,7 +324,7 @@ def main():
     # -----------------------------------------------------------------------
     # B) Validação sem Jastrow: E(alpha) = alpha^2 - 27 alpha / 8
     # -----------------------------------------------------------------------
-    W_val, P_val = 2048, 4000
+    W_val, P_val = tamanho(2048, 4000)
     log(f"\n[B] Sem Jastrow (só Slater): {W_val} walkers x {P_val} passos")
     log(" alpha    E (VMC)                analítico   <r12> VMC   35/(16 alpha)  aceitação")
     alphas = [1.4, 1.5, 1.6, 27 / 16, 1.8, 1.9, 2.0]
@@ -343,7 +352,7 @@ def main():
     # -----------------------------------------------------------------------
     # C) Otimização de (alpha, beta) com Jastrow por varredura em grade
     # -----------------------------------------------------------------------
-    W_opt, P_opt = 2048, 4000
+    W_opt, P_opt = tamanho(2048, 4000)
     grade_a = np.round(np.arange(1.70, 2.001, 0.05), 3)
     grade_b = np.round(np.arange(0.10, 0.701, 0.10), 3)
     log(f"\n[C] Slater-Jastrow: varredura em {len(grade_a)} x {len(grade_b)} pontos "
@@ -376,7 +385,7 @@ def main():
     # -----------------------------------------------------------------------
     # D) Rodadas longas: Slater ótimo x Slater-Jastrow ótimo
     # -----------------------------------------------------------------------
-    W_fin, P_fin = 4096, 20000
+    W_fin, P_fin = tamanho(4096, 20000)
     log(f"\n[D] Rodadas finais: {W_fin} walkers x {P_fin} passos "
         f"= {W_fin * (P_fin - P_fin // 10) / 1e6:.0f} milhões de amostras")
     res_S = rodar(27 / 16, 0.0, 0.0, W_fin, P_fin, semente=11)
@@ -423,7 +432,7 @@ def main():
     # -----------------------------------------------------------------------
     # E) Desempenho: serial x paralelo e escalabilidade com o nº de threads
     # -----------------------------------------------------------------------
-    W_b, P_b = 2048, 10000
+    W_b, P_b = tamanho(2048, 10000)
     amostras = W_b * P_b
     log(f"\n[E] Desempenho ({W_b} walkers x {P_b} passos = {amostras / 1e6:.0f} M passos)")
     t0 = time.perf_counter()

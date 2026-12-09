@@ -113,10 +113,18 @@ def tipos_e_grupos(at):
     izeta = np.array([GRUPOS.index(o[:2]) for o in at["orbitais"]], dtype=np.int64)
     return tipos, izeta
 
-# Tamanho das simulações
-W_OPT, SWEEPS_OPT, ITER_OPT = 1024, 400, 60     # cada iteração da otimização
-W_FIN, SWEEPS_FIN = 4096, 4000                   # rodadas finais
-AQUEC = 300                                      # sweeps de aquecimento
+# Tamanho das simulações. Com VMC_RAPIDO=1 (usado no CI) tudo fica bem menor: só
+# verifica que o código roda de ponta a ponta, os números não servem para análise
+# (e sobrescrevem os arquivos em resultados/atomos).
+RAPIDO = os.environ.get("VMC_RAPIDO") == "1"
+if RAPIDO:
+    W_OPT, SWEEPS_OPT, ITER_OPT = 128, 100, 10
+    W_FIN, SWEEPS_FIN = 256, 400
+    AQUEC = 50
+else:
+    W_OPT, SWEEPS_OPT, ITER_OPT = 1024, 400, 60     # cada iteração da otimização
+    W_FIN, SWEEPS_FIN = 4096, 4000                   # rodadas finais
+    AQUEC = 300                                      # sweeps de aquecimento
 
 
 # ---------------------------------------------------------------------------
