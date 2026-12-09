@@ -1,0 +1,158 @@
+VMC Slater-Jastrow para átomos leves - Numba CPU
+Otimização: 60 iterações de SR com 1024 walkers x 400 sweeps
+Rodadas finais: 4096 walkers x 4000 sweeps (+300 de aquecimento)
+
+==============================================================================
+He (Z = 2, 2 elétrons; up: 1s | down: 1s)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 9.1e-07 e 2.5e-08
+[B] Slater otimizado: zeta_1s=1.6871
+[C] Slater-Jastrow otimizado: zeta_1s=1.8434, beta=0.3481
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater              -2.84759 +- 0.00068    0.8623  2.0010   0.50
+    Slater-Jastrow      -2.88993 +- 0.00034    0.1374  1.9964   0.50
+    Hartree-Fock        -2.86168
+    Exato               -2.90372
+    Erro Slater-Jastrow vs exato = +13.80 mHa (0.48 %)
+    Erro da base mínima (Slater VMC - HF)  = +14.1 mHa
+    Ganho do Jastrow (Slater - SJ)         = +42.3 mHa (correlação total exata: 42.0 mHa)
+    Variância de E_L caiu 6.3x com o Jastrow
+    tempo: 16.2 s
+
+==============================================================================
+Li (Z = 3, 3 elétrons; up: 1s 2s | down: 1s)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 8.2e-07 e 2.3e-08
+[B] Slater otimizado: zeta_1s=2.6879, zeta_2s=0.6393
+[C] Slater-Jastrow otimizado: zeta_1s=2.8389, zeta_2s=0.7108, beta=0.5924
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater              -7.41896 +- 0.00447    2.2674  2.0091   0.49
+    Slater-Jastrow      -7.45994 +- 0.00139    0.3319  2.0221   0.49
+    Hartree-Fock        -7.43273
+    Exato               -7.47806
+    Erro Slater-Jastrow vs exato = +18.12 mHa (0.24 %)
+    Erro da base mínima (Slater VMC - HF)  = +13.8 mHa
+    Ganho do Jastrow (Slater - SJ)         = +41.0 mHa (correlação total exata: 45.3 mHa)
+    Variância de E_L caiu 6.8x com o Jastrow
+    tempo: 14.8 s
+
+==============================================================================
+Be (Z = 4, 4 elétrons; up: 1s 2s | down: 1s 2s)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 8.7e-07 e 2.1e-08
+[B] Slater otimizado: zeta_1s=3.6807, zeta_2s=0.9547
+[C] Slater-Jastrow otimizado: zeta_1s=3.8664, zeta_2s=1.1186, beta=0.6253
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater             -14.54681 +- 0.00557    4.2041  2.0247   0.49
+    Slater-Jastrow     -14.61579 +- 0.00249    0.6051  2.0290   0.49
+    Hartree-Fock       -14.57302
+    Exato              -14.66736
+    Erro Slater-Jastrow vs exato = +51.57 mHa (0.35 %)
+    Erro da base mínima (Slater VMC - HF)  = +26.2 mHa
+    Ganho do Jastrow (Slater - SJ)         = +69.0 mHa (correlação total exata: 94.3 mHa)
+    Variância de E_L caiu 6.9x com o Jastrow
+    tempo: 22.5 s
+
+==============================================================================
+B (Z = 5, 5 elétrons; up: 1s 2s 2px | down: 1s 2s)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 7.8e-07 e 2.0e-07
+[B] Slater otimizado: zeta_1s=4.6854, zeta_2s=1.2720, zeta_2p=1.2284
+[C] Slater-Jastrow otimizado: zeta_1s=4.8584, zeta_2s=1.4871, zeta_2p=1.4090, beta=0.7903
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater             -24.47759 +- 0.00719    7.1550  2.0259   0.49
+    Slater-Jastrow     -24.57414 +- 0.00394    1.4796  2.0063   0.49
+    Hartree-Fock       -24.52906
+    Exato              -24.65391
+    Erro Slater-Jastrow vs exato = +79.77 mHa (0.32 %)
+    Erro da base mínima (Slater VMC - HF)  = +51.5 mHa
+    Ganho do Jastrow (Slater - SJ)         = +96.5 mHa (correlação total exata: 124.8 mHa)
+    Variância de E_L caiu 4.8x com o Jastrow
+    tempo: 35.6 s
+
+==============================================================================
+C (Z = 6, 6 elétrons; up: 1s 2s 2px 2py | down: 1s 2s)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 6.8e-07 e 4.0e-05
+[B] Slater otimizado: zeta_1s=5.6521, zeta_2s=1.5898, zeta_2p=1.5687
+[C] Slater-Jastrow otimizado: zeta_1s=5.8502, zeta_2s=1.8349, zeta_2p=1.8067, beta=0.9543
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater             -37.60403 +- 0.00750   11.3600  2.0272   0.49
+    Slater-Jastrow     -37.69202 +- 0.00358    2.4586  2.0225   0.49
+    Hartree-Fock       -37.68862
+    Exato              -37.84500
+    Erro Slater-Jastrow vs exato = +152.98 mHa (0.40 %)
+    Erro da base mínima (Slater VMC - HF)  = +84.6 mHa
+    Ganho do Jastrow (Slater - SJ)         = +88.0 mHa (correlação total exata: 156.4 mHa)
+    Variância de E_L caiu 4.6x com o Jastrow
+    tempo: 51.3 s
+
+==============================================================================
+N (Z = 7, 7 elétrons; up: 1s 2s 2px 2py 2pz | down: 1s 2s)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 7.0e-07 e 3.2e-06
+[B] Slater otimizado: zeta_1s=6.6436, zeta_2s=1.9222, zeta_2p=1.9195
+[C] Slater-Jastrow otimizado: zeta_1s=6.8735, zeta_2s=2.1868, zeta_2p=2.1845, beta=1.0988
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater             -54.26175 +- 0.01960   21.3416  2.0167   0.50
+    Slater-Jastrow     -54.34798 +- 0.00478    4.4865  2.0087   0.49
+    Hartree-Fock       -54.40093
+    Exato              -54.58920
+    Erro Slater-Jastrow vs exato = +241.22 mHa (0.44 %)
+    Erro da base mínima (Slater VMC - HF)  = +139.2 mHa
+    Ganho do Jastrow (Slater - SJ)         = +86.2 mHa (correlação total exata: 188.3 mHa)
+    Variância de E_L caiu 4.8x com o Jastrow
+    tempo: 75.9 s
+
+==============================================================================
+O (Z = 8, 8 elétrons; up: 1s 2s 2px 2py 2pz | down: 1s 2s 2px)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 6.4e-07 e 8.1e-07
+[B] Slater otimizado: zeta_1s=7.6362, zeta_2s=2.2302, zeta_2p=2.2470
+[C] Slater-Jastrow otimizado: zeta_1s=7.9379, zeta_2s=2.6757, zeta_2p=2.7020, beta=0.8857
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater             -74.53205 +- 0.01066   27.3633  2.0093   0.49
+    Slater-Jastrow     -74.64292 +- 0.00242    8.5278  2.0017   0.49
+    Hartree-Fock       -74.80940
+    Exato              -75.06730
+    Erro Slater-Jastrow vs exato = +424.38 mHa (0.57 %)
+    Erro da base mínima (Slater VMC - HF)  = +277.3 mHa
+    Ganho do Jastrow (Slater - SJ)         = +110.9 mHa (correlação total exata: 257.9 mHa)
+    Variância de E_L caiu 3.2x com o Jastrow
+    tempo: 92.3 s
+
+==============================================================================
+F (Z = 9, 9 elétrons; up: 1s 2s 2px 2py 2pz | down: 1s 2s 2px 2py)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 7.6e-07 e 3.1e-06
+[B] Slater otimizado: zeta_1s=8.6178, zeta_2s=2.5153, zeta_2p=2.5916
+[C] Slater-Jastrow otimizado: zeta_1s=9.1179, zeta_2s=3.7276, zeta_2p=3.7636, beta=0.3114
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater             -98.93841 +- 0.01413   44.8861  2.0014   0.50
+    Slater-Jastrow     -99.09980 +- 0.00703   26.4009  2.0036   0.50
+    Hartree-Fock       -99.40935
+    Exato              -99.73390
+    Erro Slater-Jastrow vs exato = +634.10 mHa (0.64 %)
+    Erro da base mínima (Slater VMC - HF)  = +470.9 mHa
+    Ganho do Jastrow (Slater - SJ)         = +161.4 mHa (correlação total exata: 324.6 mHa)
+    Variância de E_L caiu 1.7x com o Jastrow
+    tempo: 119.9 s
+
+==============================================================================
+Ne (Z = 10, 10 elétrons; up: 1s 2s 2px 2py 2pz | down: 1s 2s 2px 2py 2pz)
+==============================================================================
+[A] E_L e d ln psi/dp vs diferenças finitas: erro rel. máx = 2.9e-06 e 4.8e-05
+[B] Slater otimizado: zeta_1s=9.6634, zeta_2s=2.8744, zeta_2p=2.8883
+[C] Slater-Jastrow otimizado: zeta_1s=10.2158, zeta_2s=4.5512, zeta_2p=4.5643, beta=0.1974
+[D]                  E (Ha)                  var(E_L)  -V/T    aceitação
+    Slater            -127.82506 +- 0.01301   59.0879  1.9963   0.50
+    Slater-Jastrow    -128.04535 +- 0.01599   56.9553  1.9924   0.50
+    Hartree-Fock      -128.54710
+    Exato             -128.93760
+    Erro Slater-Jastrow vs exato = +892.25 mHa (0.69 %)
+    Erro da base mínima (Slater VMC - HF)  = +722.0 mHa
+    Ganho do Jastrow (Slater - SJ)         = +220.3 mHa (correlação total exata: 390.5 mHa)
+    Variância de E_L caiu 1.0x com o Jastrow
+    tempo: 138.5 s
+
+Tempo total: 566.9 s
