@@ -32,7 +32,7 @@ psi = A * psi_sem_norma
 rho = psi**2 # densidade de probabilidade
 
 x_med = integra(x * rho, x)
-x2_med = integra(x**2 )
+x2_med = integra(x**2 * rho, x)
 sigma_x = np.sqrt(x2_med - x_med**2)
 
 print("=== 1) psi = A exp(-lambda|x|), lambda = 1 ===")

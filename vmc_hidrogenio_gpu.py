@@ -42,12 +42,18 @@ os.environ["NUMBA_ENABLE_CUDASIM"] = "1"    # simulador (sem GPU). Com GPU NVIDI
 os.environ["NUMBA_DISABLE_ERROR_MESSAGE_HIGHLIGHTING"] = "1"
 
 import math
+import warnings
 import numpy as np
 import matplotlib.pyplot as plt
 from numba import cuda, uint64
 
 SIMULADOR = os.environ.get("NUMBA_ENABLE_CUDASIM") == "1"
 U = np.uint64          # inteiro de 64 bits sem sinal (o gerador precisa dele)
+RAPIDO = os.environ.get("VMC_RAPIDO") == "1"   # CI: simulação mínima, só testa se roda
+
+# O gerador depende do "estouro" (aritmética módulo 2^64). Na GPU isso é silencioso;
+# no simulador o NumPy avisa a cada vez. É o comportamento desejado: ignoramos o aviso.
+warnings.filterwarnings("ignore", "overflow encountered", RuntimeWarning)
 
 
 # ---------------------------------------------------------------------------
@@ -117,11 +123,15 @@ def vmc_kernel(alpha, passos, aquec, passo, semente, E_walker, aceitos_walker):
 # ---------------------------------------------------------------------------
 # 3) A CPU: lança o kernel para cada alpha e junta os resultados
 # ---------------------------------------------------------------------------
-W = 64 if SIMULADOR else 65536            # número de walkers (threads)
-PASSOS = 300 if SIMULADOR else 2000
+if RAPIDO:
+    W, PASSOS = 32, 100
+elif SIMULADOR:
+    W, PASSOS = 64, 300
+else:
+    W, PASSOS = 65536, 2000               # W = número de walkers (threads)
 AQUEC = PASSOS // 10
 PASSO = 1.0
-TPB = 128                                 # threads por bloco
+TPB = min(128, W)                         # threads por bloco (sem threads ociosas no simulador)
 BLOCOS = (W + TPB - 1) // TPB
 
 alphas = [0.6, 0.8, 0.9, 1.0, 1.1, 1.2, 1.4]

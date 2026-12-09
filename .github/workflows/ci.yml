@@ -17,6 +17,7 @@ jobs:
     env:
       NUMBA_ENABLE_CUDASIM: "1"
       MPLBACKEND: Agg
+      VMC_RAPIDO: "1"           # simulações reduzidas (ver os scripts VMC)
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,6 +30,8 @@ jobs:
         run: |
           git ls-files '*.py' | while read -r script; do
             echo "::group::$script"
-            timeout 300 python "$script"
+            # -u: saída sem buffer (o log mostra até onde chegou);
+            # SIGABRT + faulthandler: se travar, imprime o traceback de todas as threads.
+            timeout -s ABRT 300 python -u -X faulthandler "$script"
             echo "::endgroup::"
           done
