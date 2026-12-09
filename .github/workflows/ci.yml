@@ -30,6 +30,8 @@ jobs:
         run: |
           git ls-files '*.py' | while read -r script; do
             echo "::group::$script"
-            timeout 300 python "$script"
+            # -u: saída sem buffer (o log mostra até onde chegou);
+            # SIGABRT + faulthandler: se travar, imprime o traceback de todas as threads.
+            timeout -s ABRT 300 python -u -X faulthandler "$script"
             echo "::endgroup::"
           done
